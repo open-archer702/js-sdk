@@ -10,7 +10,7 @@ const authClient = new auth.OAuth2User({
   client_secret: process.env.CLIENT_SECRET,
   callback: "http://localhost:8080/callback",
   scopes: ["invoices:read", "account:read", "balance:read", "invoices:create", "invoices:read", "payments:send"],
-  token: {access_token: undefined, refresh_token: undefined, expires_at: undefined} // initialize with existing token
+  token: { access_token: undefined, refresh_token: undefined, expires_at: undefined } // initialize with existing token
 });
 
 console.log(`Open the following URL and authenticate the app:`);
@@ -24,7 +24,8 @@ await authClient.requestAccessToken(code);
 console.log(authClient.token);
 const client = new Client(authClient);
 
-const response = await client.sendBoostagram({
+// use an array if you want to send multiple boostagrams with one call
+const response = await client.sendBoostagram([{
   recipient: {
     address: '030a58b8653d32b99200a2334cfe913e51dc7d155aa0116c176657a4f1722677a3',
     customKey: '696969',
@@ -45,6 +46,6 @@ const response = await client.sendBoostagram({
     "name": "Podcaster - the recipient name",
     "sender_name": "Satoshi - the sender/listener name"
   }
-});
+}]);
 
-console.log(response);
+console.log(JSON.stringify(response));
