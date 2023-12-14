@@ -9,9 +9,9 @@ import { webln as providers } from "../../dist/index.module.js";
 
 const rl = readline.createInterface({ input, output });
 
-const nwcUrl = await rl.question(
-  "Nostr Wallet Connect URL (nostr+walletconnect://...): ",
-);
+const nwcUrl =
+  process.env.NWC_URL ||
+  (await rl.question("Nostr Wallet Connect URL (nostr+walletconnect://...): "));
 const invoice = await rl.question("Lightning invoice: ");
 rl.close();
 
@@ -19,10 +19,8 @@ const webln = new providers.NostrWebLNProvider({
   nostrWalletConnectUrl: nwcUrl,
 });
 await webln.enable();
-const sendPaymentResponse = await webln.sendPayment(invoice);
-console.log(sendPaymentResponse);
+const response = await webln.sendPayment(invoice);
 
-const getBalanceResponse = await webln.getBalance();
-console.log(getBalanceResponse);
+console.info(response);
 
 webln.close();
